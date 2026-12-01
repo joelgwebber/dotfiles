@@ -81,8 +81,8 @@ joel could have root read an arbitrary path and copy it into
 real escalation -- it is just the reason the rule is scoped to one action id and
 gated on `subject.active && subject.local`.
 
-Related but distinct: [[dots-2998]] is the other recurring auth prompt, and it
-is a PAM/keyring problem, not polkit. [[dots-3d5e]] is the third
+Related but distinct: [dots-2998](/dots/yaks/29/dots-2998.md) is the other recurring auth prompt, and it
+is a PAM/keyring problem, not polkit. [dots-3d5e](/dots/yaks/3d/dots-3d5e.md) is the third
 noctalia-greeter annoyance (journal flooding).
 
 #### 2026-10-02T04:31:04Z

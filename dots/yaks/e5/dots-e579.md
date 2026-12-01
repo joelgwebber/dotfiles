@@ -11,13 +11,13 @@ tags:
 verify: grep -q processor.max_cstate=1 /proc/cmdline
 ---
 
-The idle hard-locks on j15r (dots-df8e, six hangs between 2026-09-23 and 2026-09-29) are worked around by processor.max_cstate=1 on the kernel cmdline, which keeps the package out of deep idle (PC6). It costs about 12 W at idle and 2 C. This yak is the reminder that it is a WORKAROUND, not a fix, and that it should be retested periodically rather than carried forever.
+The idle hard-locks on j15r ([dots-df8e](/dots/yaks/df/dots-df8e.md), six hangs between 2026-09-23 and 2026-09-29) are worked around by processor.max_cstate=1 on the kernel cmdline, which keeps the package out of deep idle (PC6). It costs about 12 W at idle and 2 C. This yak is the reminder that it is a WORKAROUND, not a fix, and that it should be retested periodically rather than carried forever.
 
 #### 2026-10-01T02:27:10Z
 
 *Joel Webber*
 
-Successor to dots-df8e, which is shorn: the diagnosis is done and the workaround is deployed and confirmed. This yak holds only what is still genuinely open.
+Successor to [dots-df8e](/dots/yaks/df/dots-df8e.md), which is shorn: the diagnosis is done and the workaround is deployed and confirmed. This yak holds only what is still genuinely open.
 
 THE STATE OF THINGS (verified boot 0, 2026-09-30 22:12)
   /proc/cmdline: splash rw rootflags=subvol=/@ root=UUID=8967db38-... efi_pstore.pstore_disable=0 processor.max_cstate=1
@@ -41,10 +41,10 @@ OPEN ITEM 3 - the cost, measured.
   Genuine upside worth remembering before optimising this away: losing the ~18us C2 exit latency improves interactive, audio and network latency determinism.
 
 OPEN ITEM 4 - only if hangs recur.
-  Inherited from dots-dfbf (shorn): memtest86+ passed twice, so bad DIMM cells are cleared, but memory UNDER CONTENTION never was - the 9.5h stress-ng --vm 32 run used the 256 MB default and was effectively a CPU/cache soak. A real test is stress-ng --vm 32 --vm-bytes 90% --verify. Also still on auto and unconfirmed: FCLK/UCLK ratios and SoC voltages with 4x32GB, which ran the whole investigation at the JEDEC 2133/1.2V fallback after the flash reset defaults.
+  Inherited from [dots-dfbf](/dots/yaks/df/dots-dfbf.md) (shorn): memtest86+ passed twice, so bad DIMM cells are cleared, but memory UNDER CONTENTION never was - the 9.5h stress-ng --vm 32 run used the 256 MB default and was effectively a CPU/cache soak. A real test is stress-ng --vm 32 --vm-bytes 90% --verify. Also still on auto and unconfirmed: FCLK/UCLK ratios and SoC voltages with 4x32GB, which ran the whole investigation at the JEDEC 2133/1.2V fallback after the flash reset defaults.
   Also never checked: the 12VHPWR connector seating on the 4090, and PSU regulation at very low draw. Both predict exactly "fails at idle, survives load", same as PC6 did - so if max_cstate=1 turns out insufficient, these are next, not the memory.
 
-WATCHDOG AMBIGUITY, carried from dots-d532.
+WATCHDOG AMBIGUITY, carried from [dots-d532](/dots/yaks/d5/dots-d532.md).
   With sp5100_tco finally armed, a spurious watchdog reset and a real hang look identical in hang-watch: both print HANG ... sat dead ~Ns. CachyOS deny-lists this module deliberately and it has a history of spurious resets on some boards. A reset whose dead time is near the 60s timeout, with no other symptom, means suspect the watchdog before reopening the hang investigation.
 
 FULL NARRATIVE lives in docs/idle-hardlock-notes.md. Hang-by-hang forensics stay in .yaks/shorn/dots-df8e.md.

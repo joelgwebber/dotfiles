@@ -14,7 +14,7 @@ tags:
 
 *claude*
 
-Investigation phase complete; findings in docs/idle-hardlock-notes.md. All four remediation children blocked on sudo/physical access (yaks inbox). Leaving parent shaving until they land. Incidental blocker found and filed: dots-2c1b (macOS credential helper in ~/.gitconfig broke the push).
+Investigation phase complete; findings in docs/idle-hardlock-notes.md. All four remediation children blocked on sudo/physical access (yaks inbox). Leaving parent shaving until they land. Incidental blocker found and filed: [dots-2c1b](/dots/yaks/2c/dots-2c1b.md) (macOS credential helper in ~/.gitconfig broke the push).
 
 #### 2026-09-27T17:47:10Z
 
@@ -32,7 +32,7 @@ Also ruled out for both hangs: zero Xid / NVRM / GPU-hang / GPU-reset messages, 
 
 Incidental: niri logged 'vblank_throttle: output DP-1 running faster than expected, expected refresh 13.337065ms, got vblank after 6.658ms' (75Hz expected, 150Hz seen) - second sign of display-pipeline oddity on this setup, not a hang cause.
 
-This elevates dots-3d5e from log-noise cleanup to a possible cause.
+This elevates [dots-3d5e](/dots/yaks/3d/dots-3d5e.md) from log-noise cleanup to a possible cause.
 
 #### 2026-09-27T20:27:44Z
 
@@ -48,7 +48,7 @@ Total ~1h58m. The 81-minute gap between -1 and 0 was a deliberate power-off (4 s
 
 Compare the observed times-to-hang: 13h06m (boot -5) and 6h20m (boot -4). The longest post-fix run is 1h30m = under a quarter of the SHORTER of the two. And more importantly, all three post-fix boots were logged into niri with the greeter exited within minutes - i.e. never in the condition under which the machine actually died (sitting at the greeter, never logged in). So we have zero exposure to the trigger, not a passing test.
 
-What a real test looks like: leave it at the greeter (or logged-in-idle) for 13h+ and see. If it survives that twice, the fixes or pcie_aspm=off mean something. Until then the only thing genuinely settled is that a hang would now be CAPTURED (dots-d532 shorn: pstore live, hardlockup_panic=1, panic=20).
+What a real test looks like: leave it at the greeter (or logged-in-idle) for 13h+ and see. If it survives that twice, the fixes or pcie_aspm=off mean something. Until then the only thing genuinely settled is that a hang would now be CAPTURED ([dots-d532](/dots/yaks/d5/dots-d532.md) shorn: pstore live, hardlockup_panic=1, panic=20).
 
 RED HERRING ruled out: 'clocksource: Watchdog remote CPU N read timed out' occurs exactly once per substantial boot on a random CPU (9, 25, 12, 27, 5, 13 across boots -6,-5,-4,-2,-1,0). It appears in cleanly-shut-down boots just as often as in the two hang boots, never escalated, never marked TSC unstable, and the clocksource stayed tsc throughout. It does not discriminate hangs - not a predictor.
 
@@ -68,17 +68,17 @@ So either there are two distinct failure modes, or the 2-for-2 greeter correlati
 
 pcie_aspm=off IS FALSIFIED as a fix: it was active on the cmdline for this boot and the machine hung anyway. It costs idle power for no demonstrated benefit - reasonable to drop now.
 
-NMI HARD-LOCKUP DETECTOR DID NOT FIRE despite being armed. A CPU spinning with interrupts disabled would be caught by the perf-NMI watchdog; it wasn't, and there were NO kernel messages at all in the final 10 minutes. That points away from a simple CPU lockup and toward something that halts the whole platform including NMI delivery - firmware/SMI freeze or a bus-level wedge. Caveat: cannot yet distinguish 'never fired' from 'fired but could not write or reboot' - only /sys/fs/pstore settles that (see dots-d532).
+NMI HARD-LOCKUP DETECTOR DID NOT FIRE despite being armed. A CPU spinning with interrupts disabled would be caught by the perf-NMI watchdog; it wasn't, and there were NO kernel messages at all in the final 10 minutes. That points away from a simple CPU lockup and toward something that halts the whole platform including NMI delivery - firmware/SMI freeze or a bus-level wedge. Caveat: cannot yet distinguish 'never fired' from 'fired but could not write or reboot' - only /sys/fs/pstore settles that (see [dots-d532](/dots/yaks/d5/dots-d532.md)).
 
 Ruled out again for this hang: no Xid/NVRM, no MCE, no thermal, no AER, no OOM (0 across all boots; 125Gi RAM, 6.4G peak is nothing).
 
-This promotes dots-c1e2 (BIOS 1.40 from 2022 + Power Supply Idle Control) to the top remaining lever.
+This promotes [dots-c1e2](/dots/yaks/c1/dots-c1e2.md) (BIOS 1.40 from 2022 + Power Supply Idle Control) to the top remaining lever.
 
 #### 2026-09-27T22:05:15Z
 
 *claude*
 
-NEW BASELINE Sep 27 17:55. BIOS 1.40 (AGESA 1.2.0.7, 2022) -> 1.D4 (AGESA 1.2.0.12, 2026), microcode 0x0a20102e -> 0x0a201030. dots-c1e2 shorn. This resets the observation window: every prior hang was on 4-year-old firmware, so the hang history is no longer directly comparable.
+NEW BASELINE Sep 27 17:55. BIOS 1.40 (AGESA 1.2.0.7, 2022) -> 1.D4 (AGESA 1.2.0.12, 2026), microcode 0x0a20102e -> 0x0a201030. [dots-c1e2](/dots/yaks/c1/dots-c1e2.md) shorn. This resets the observation window: every prior hang was on 4-year-old firmware, so the hang history is no longer directly comparable.
 
 EVIDENCE LOSS: the BIOS flash cleared EFI NVRAM, which is where efi_pstore records live. If hang #3 (Sep 27 16:25:39) left a record, it is gone - we never read it, because /sys/fs/pstore needs root and systemd-pstore.service was disabled at the time. That specific post-mortem is unrecoverable. systemd-pstore.service is now 'enabled', so future records will be archived to /var/lib/systemd/pstore (currently empty) instead of only sitting in NVRAM.
 
@@ -90,7 +90,7 @@ pcie_aspm=off is still on the cmdline despite being falsified by hang #3. Recomm
 
 *claude*
 
-New child dots-dfbf: 4x32GB at XMP as a candidate root cause. Raised because the post-flash dmidecode shows all four DIMMs fell back to JEDEC 2133 / 1.2 V. Two consequences: (1) memory instability on a 4-DIMM AM4 config fits the no-logs/no-MCE/no-NMI signature better than anything else considered so far, including the greeter; (2) the observation window starting now is confounded - it is 'new BIOS AND underclocked memory', not 'new BIOS'. Recommended re-enabling A-XMP in the same BIOS trip as Power Supply Idle Control to keep it a single variable.
+New child [dots-dfbf](/dots/yaks/df/dots-dfbf.md): 4x32GB at XMP as a candidate root cause. Raised because the post-flash dmidecode shows all four DIMMs fell back to JEDEC 2133 / 1.2 V. Two consequences: (1) memory instability on a 4-DIMM AM4 config fits the no-logs/no-MCE/no-NMI signature better than anything else considered so far, including the greeter; (2) the observation window starting now is confounded - it is 'new BIOS AND underclocked memory', not 'new BIOS'. Recommended re-enabling A-XMP in the same BIOS trip as Power Supply Idle Control to keep it a single variable.
 
 #### 2026-09-28T00:01:51Z
 
@@ -121,7 +121,7 @@ Note on evidence: boot 0 shows NO journald corruption or btrfs replay this time 
 
 ELIMINATED: nvme_core.default_ps_max_latency_us=0, pcie_aspm=off, BIOS 1.40->1.D4, Power Supply Idle Control, the greeter/compositor, aggressive memory speed (it hangs at JEDEC 2133/1.2V fallback), thermal (Tctl 44C idle, no thermal events ever), OOM (zero ever), GPU (no Xid/NVRM in any hang), MCE (none), PCIe AER (all counters zero).
 
-STILL STANDING: a faulty DIMM or an IMC marginal at any speed (dots-dfbf, untested); power delivery / PSU, which fits a zero-log freeze in both idle and load, and 5950X + RTX 4090 is a brutal transient load; motherboard VRM. Worth asking joel what PSU this is - model, wattage, age - since nothing in the OS can see it.
+STILL STANDING: a faulty DIMM or an IMC marginal at any speed ([dots-dfbf](/dots/yaks/df/dots-dfbf.md), untested); power delivery / PSU, which fits a zero-log freeze in both idle and load, and 5950X + RTX 4090 is a brutal transient load; motherboard VRM. Worth asking joel what PSU this is - model, wattage, age - since nothing in the OS can see it.
 
 #### 2026-09-29T12:21:11Z
 
@@ -131,7 +131,7 @@ STATUS 2026-09-29. No hang since #5 (Sep 27 21:41:37) - hang-watch reports boots
 
 Good news: watchdog is now genuinely armed (RuntimeWatchdogUSec=1min), hang-watch is installed and working, and Secure Boot is back off.
 
-memtest86+ passed twice - see dots-dfbf. Memory integrity largely cleared; memory-under-load is not.
+memtest86+ passed twice - see [dots-dfbf](/dots/yaks/df/dots-dfbf.md). Memory integrity largely cleared; memory-under-load is not.
 
 REMAINING CANDIDATES, ranked by fit x cost:
 
@@ -157,7 +157,7 @@ Eliminated so far: nvme APST, pcie_aspm, BIOS 1.40->1.D4, Power Supply Idle Cont
 
 HANG #6 + the stress-ng result reorder the leaderboard substantially.
 
-HANG #6: Sep 29 08:16:24 -> 08:33:23, only 16m59s, logged in. Sat dead 12h44m01s because the watchdog was never armed (see dots-d532 - sp5100_tco is deny-listed by cachyos-settings). Post-BIOS-1.D4, post-Power-Supply-Idle-Control, post-Secure-Boot-off, on kernel 7.2.8. Last line: 'plocate-updatedb.service: Consumed 19.573s CPU time over 21.285s wall clock time, 1.6G memory peak' - it froze at the exact instant that job FINISHED.
+HANG #6: Sep 29 08:16:24 -> 08:33:23, only 16m59s, logged in. Sat dead 12h44m01s because the watchdog was never armed (see [dots-d532](/dots/yaks/d5/dots-d532.md) - sp5100_tco is deny-listed by cachyos-settings). Post-BIOS-1.D4, post-Power-Supply-Idle-Control, post-Secure-Boot-off, on kernel 7.2.8. Last line: 'plocate-updatedb.service: Consumed 19.573s CPU time over 21.285s wall clock time, 1.6G memory peak' - it froze at the exact instant that job FINISHED.
 
 THE LOAD->IDLE PATTERN, now visible across the set:
   #5 froze exactly at 'snapperd.service: Deactivated successfully'    (job ending -> idle)
@@ -203,7 +203,7 @@ COST, as far as it can be measured without root: Tctl 47.4 / Tccd1 42.0 / Tccd2 
 
 NEXT, in order:
   1. PERSIST IT FIRST. The sysfs write dies at reboot, so a reboot right now silently re-exposes the machine. Add processor.max_cstate=1 to KERNEL_CMDLINE[default] in /etc/default/limine, then limine-update. That applies from boot with no window, survives updates, and is greppable - preferable to the BIOS 'Global C-state Control = Disabled' route, which is more robust but platform-wide and invisible from the OS.
-  2. FIX THE WATCHDOG (dots-d532). Still deny-listed, still no /dev/watchdog. It is the safety net for this diagnosis being wrong or partial.
+  2. FIX THE WATCHDOG ([dots-d532](/dots/yaks/d5/dots-d532.md)). Still deny-listed, still no /dev/watchdog. It is the safety net for this diagnosis being wrong or partial.
   3. OPTIONALLY CONFIRM WITH ONE A/B: re-enable C2 and see whether it hangs inside ~13h. That is the difference between 97% and known, at the cost of one hang. Worth doing once rather than carrying a permanent power penalty on a maybe.
   4. CLEAN UP THE CARGO CULT: pcie_aspm=off and nvme_core.default_ps_max_latency_us=0 are both still on the cmdline, both aimed at the same 'something breaks at idle' family, and both already falsified (hangs occurred with each active). Remove one at a time now that a known-good lever exists - it also claws back some of the idle power.
   5. LONG TERM this is a workaround, not a fix. Likely SoC/AGESA behaviour around package C6 on this CPU+board+memory combination. Already on the newest BIOS (1.D4), so nothing further to apply; revisit after a future AGESA, and check AMD CBS for a narrower knob.
@@ -212,7 +212,7 @@ NEXT, in order:
 
 *Joel Webber*
 
-SHORN. The diagnosis is complete and the workaround is deployed and verified. Follow-up is dots-e579; the narrative is written up in docs/idle-hardlock-notes.md; the hang-by-hang forensics stay in this file.
+SHORN. The diagnosis is complete and the workaround is deployed and verified. Follow-up is [dots-e579](/dots/yaks/e5/dots-e579.md); the narrative is written up in docs/idle-hardlock-notes.md; the hang-by-hang forensics stay in this file.
 
 VERDICT: package deep idle (PC6) on this 5950X + MSI MS-7D53 platform. Worked around with processor.max_cstate=1 on the kernel cmdline, which prevents acpi_idle registering C2 at all, so no core ever enters CC6 and the package can never reach PC6.
 
@@ -233,12 +233,12 @@ WHAT CRACKED IT, in order:
   3. The crucial detail in that run: cpu0 still entered C2 1,723,227 times (~1 ms average). So brief PER-CORE idle is demonstrably harmless. What never happens under load is ALL CORES IDLE SIMULTANEOUSLY - which is precisely the hardware precondition for package C6.
   4. Hangs #5 and #6 froze at the exact instant a job finished (snapperd deactivating; plocate-updatedb reporting its CPU time). A load->idle transition, which is when the package first becomes eligible for PC6.
   5. 24h idle with C2 disabled, then this 24h53m boot with it gone from the cmdline. Both clean.
-Confidence ~97% (exp(-24/7) against a ~7h MTTF), not proof. The one A/B that would settle it is carried in dots-e579.
+Confidence ~97% (exp(-24/7) against a ~7h MTTF), not proof. The one A/B that would settle it is carried in [dots-e579](/dots/yaks/e5/dots-e579.md).
 
 ELIMINATED ALONG THE WAY, each by evidence rather than assumption: nvme_core.default_ps_max_latency_us=0 and pcie_aspm=off (hangs with each active); BIOS 1.40->1.D4 plus the microcode bump (hang #4 after); Power Supply Idle Control = Typical Current Idle (hang #4 after - and the PC6 finding explains why it could not help: it governs VRM current at idle, it does not stop the package entering PC6); the noctalia greeter; memory speed; bad DIMM cells (memtest86+ x2); thermal; OOM; GPU driver faults; MCE; PCIe AER; and the clocksource watchdog timeout, which was a red herring appearing once per boot in clean boots too.
 
 TWO CORRECTIONS I OWE THIS RECORD:
   * I called the greeter the leading suspect on a 2-for-2 correlation, then had to retract it when #4 hit under load and #5 hit logged-in-idle. n=2 on a confounded variable ("never logged in" vs "nobody touched it") was too thin to lead with.
-  * I sheared dots-d532 early, then had to regrow it when the first real hang showed pstore was unreadable and systemd-pstore.service disabled - and the watchdog then turned out never to have worked at all until Sep 30, which is why hang #6 sat dead 12h44m. "Configured" was not "working" three separate times on that yak (RuntimeWatchdogUSec=0 needing daemon-reexec; the cachyos-settings deny-list; the initramfs).
+  * I sheared [dots-d532](/dots/yaks/d5/dots-d532.md) early, then had to regrow it when the first real hang showed pstore was unreadable and systemd-pstore.service disabled - and the watchdog then turned out never to have worked at all until Sep 30, which is why hang #6 sat dead 12h44m. "Configured" was not "working" three separate times on that yak (RuntimeWatchdogUSec=0 needing daemon-reexec; the cachyos-settings deny-list; the initramfs).
 
-STILL A WORKAROUND. Most likely SoC/AGESA behaviour around package C6 on this CPU + board + memory combination; already on the newest BIOS, so nothing further to apply. Costs ~12 W and ~2 C at idle, measured back-to-back. Revisit after a future AGESA - dots-e579.
+STILL A WORKAROUND. Most likely SoC/AGESA behaviour around package C6 on this CPU + board + memory combination; already on the newest BIOS, so nothing further to apply. Costs ~12 W and ~2 C at idle, measured back-to-back. Revisit after a future AGESA - [dots-e579](/dots/yaks/e5/dots-e579.md).

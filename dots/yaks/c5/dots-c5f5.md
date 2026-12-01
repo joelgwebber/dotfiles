@@ -28,7 +28,7 @@ moved: hairy -> shaving
 
 *Delta agent*
 
-Verified with a fake chunked-SSE upstream: events now arrive at 0.5s intervals; mid-stream upstream failure truncates cleanly (no injected status line); 529x2 retried then streamed; 400 passed through without retry; RemoteDisconnected and connection-refused retried 3x then 502 after 7s; client hangup logs one line and closes upstream. Follow-up: dots-a234.
+Verified with a fake chunked-SSE upstream: events now arrive at 0.5s intervals; mid-stream upstream failure truncates cleanly (no injected status line); 529x2 retried then streamed; 400 passed through without retry; RemoteDisconnected and connection-refused retried 3x then 502 after 7s; client hangup logs one line and closes upstream. Follow-up: [dots-a234](/dots/yaks/a2/dots-a234.md).
 
 #### 2026-10-17T03:19:04Z
 

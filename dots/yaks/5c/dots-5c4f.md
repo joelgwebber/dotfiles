@@ -20,7 +20,7 @@ Before the BIOS flash, bootctl reported 'Secure Boot: disabled (unknown)' - I ch
 CONTRADICTION WORTH UNDERSTANDING: with enforcement on, an unsigned EFI binary should be refused - yet this machine is booting an unsigned Limine right now. There is no signing infrastructure at all: sbctl, sbsign, sbverify all absent, no /var/lib/sbctl, no shim-signed or preloader-signed. So enforcement is evidently not strict in this board's current Secure Boot mode, whatever bootctl reports. That matters because it decides whether an unsigned memtest.efi will chainload.
 
 CONSEQUENCES:
-  1. It may block the memtest86+ chainload (dots-dfbf). If limine reports a security violation, turn Secure Boot off in setup - joel had it off before, and nothing here depends on it: no LUKS, no crypttab, no TPM-sealed secrets, Measured OS: no.
+  1. It may block the memtest86+ chainload ([dots-dfbf](/dots/yaks/df/dots-dfbf.md)). If limine reports a security violation, turn Secure Boot off in setup - joel had it off before, and nothing here depends on it: no LUKS, no crypttab, no TPM-sealed secrets, Measured OS: no.
   2. It invalidates the 'Secure Boot: disabled' premise I used earlier when assessing the v1D1 TPM firmware update. The conclusion still holds (nothing is sealed to this TPM), but the stated reason is now stale.
   3. Not suspected in the hangs - hang #5 (Sep 27 21:41:37) was post-flash so may have run with it enabled, but Secure Boot does nothing at runtime.
 
@@ -38,7 +38,7 @@ Documented precedent - omacom/omarchy issue 12045: on MSI boards with AMI Aptio 
 
 WHY UNSIGNED LIMINE BOOTS BUT MEMTEST DOES NOT - enforcement asymmetry. Limine is loaded by the firmware's own boot manager (BootCurrent -> EFI/BOOT/BOOTX64.EFI), which this firmware evidently does not police. When Limine then calls LoadImage() to chainload memtest, that call DOES go through image-loading policy and is refused. So my earlier inference that 'enforcement is evidently lax' was only true of the firmware's boot path, not of runtime LoadImage.
 
-FIX: disable Secure Boot in setup. It costs nothing here - no LUKS, no crypttab, no TPM-sealed secrets, Measured OS: no - it was disabled before the flash anyway, and it removes a variable from dots-df8e.
+FIX: disable Secure Boot in setup. It costs nothing here - no LUKS, no crypttab, no TPM-sealed secrets, Measured OS: no - it was disabled before the flash anyway, and it removes a variable from [dots-df8e](/dots/yaks/df/dots-df8e.md).
 
 STATUS CODE DECODE for reading the panic:
   0x800000000000000f EFI_ACCESS_DENIED      -> Secure Boot policy refused it

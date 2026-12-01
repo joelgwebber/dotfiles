@@ -52,7 +52,7 @@ Verified post-apply:
 Backup of pre-migration state (live files, symlink map, uncommitted patch, runtime data) at:
 /private/tmp/claude-502/-Users-joel/05874c0a-8a4e-4167-9a17-6a513592ecf0/scratchpad/pre-chezmoi-backup
 
-Spun off: dots-2260 (tmux, needs human), dots-c09d (AGENTS.md bd->yaks), dots-1c34 ('time' in brew eval), dots-e225 (bin/bw-cleanup uninstalled).
+Spun off: [dots-2260](/dots/yaks/22/dots-2260.md) (tmux, needs human), [dots-c09d](/dots/yaks/c0/dots-c09d.md) (AGENTS.md bd->yaks), [dots-1c34](/dots/yaks/1c/dots-1c34.md) ('time' in brew eval), [dots-e225](/dots/yaks/e2/dots-e225.md) (bin/bw-cleanup uninstalled).
 
 #### 2026-09-13T18:24:09Z
 

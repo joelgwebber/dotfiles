@@ -80,7 +80,7 @@ Syntax verified against limine 12.9.0's CONFIG.md: 'EFI Chainload protocol' take
 
 *claude*
 
-The hand-written limine entry is probably correct; the panic is a Secure Boot LoadImage denial, not a config error - see dots-5c4f. Disable Secure Boot and retry.
+The hand-written limine entry is probably correct; the panic is a Secure Boot LoadImage denial, not a config error - see [dots-5c4f](/dots/yaks/5c/dots-5c4f.md). Disable Secure Boot and retry.
 
 PLAN B if it still panics with Secure Boot off (two routes that avoid Limine's LoadImage entirely):
   1. Register memtest.efi as its own UEFI boot entry so the FIRMWARE loads it directly:
@@ -92,7 +92,7 @@ PLAN B if it still panics with Secure Boot off (two routes that avoid Limine's L
 
 *claude*
 
-memtest86+ PASSED TWICE (2026-09-29, after disabling Secure Boot per dots-5c4f). Bad DIMM cells are largely ruled out - that was the main thing this yak was about, so dropping to p3 rather than shearing.
+memtest86+ PASSED TWICE (2026-09-29, after disabling Secure Boot per [dots-5c4f](/dots/yaks/5c/dots-5c4f.md)). Bad DIMM cells are largely ruled out - that was the main thing this yak was about, so dropping to p3 rather than shearing.
 
 WHAT MEMTEST DOES NOT CLEAR, so the memory subsystem is not fully exonerated:
   * It ran at the 2133/1.2V fallback, not at a rated profile.
@@ -111,8 +111,8 @@ SHORN - superseded. This yak asked whether 4x32GB at XMP was the hard-lock cause
 1. The hangs happened AT THE JEDEC FALLBACK. From the BIOS flash onward the DIMMs ran 2133 MT/s / 1.2 V with A-XMP effectively at defaults, and hangs #4, #5 and #6 all occurred in that state. The premise of the yak - that rated XMP was straining the IMC - cannot explain hangs that happen at the most conservative memory config the board will run.
 2. memtest86+ passed twice (2026-09-29), clearing bad cells.
 
-And the actual cause was found elsewhere: package deep idle (PC6), worked around with processor.max_cstate=1. See dots-df8e for the derivation and dots-e579 for what remains open.
+And the actual cause was found elsewhere: package deep idle (PC6), worked around with processor.max_cstate=1. See [dots-df8e](/dots/yaks/df/dots-df8e.md) for the derivation and [dots-e579](/dots/yaks/e5/dots-e579.md) for what remains open.
 
-The residue that was still live here is carried into dots-e579 OPEN ITEM 4 rather than lost: memory under CONTENTION was never tested (the 9.5h stress-ng --vm 32 run used the 256 MB default and was a CPU/cache soak), and FCLK/UCLK ratios plus SoC voltages with 4x32GB are still on auto and unconfirmed. Both only matter if max_cstate=1 proves insufficient.
+The residue that was still live here is carried into [dots-e579](/dots/yaks/e5/dots-e579.md) OPEN ITEM 4 rather than lost: memory under CONTENTION was never tested (the 9.5h stress-ng --vm 32 run used the 256 MB default and was a CPU/cache soak), and FCLK/UCLK ratios plus SoC voltages with 4x32GB are still on auto and unconfirmed. Both only matter if max_cstate=1 proves insufficient.
 
 Worth noting as a loose end of its own: the machine is still running underclocked memory. That is a performance question now, not a stability one, so it does not belong in the hang investigation - but joel may want to re-enable A-XMP deliberately at some point.

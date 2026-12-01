@@ -55,7 +55,7 @@ IMAGE (verified, not just cited):
 
 NO fwupd/capsule path exists (no /sys/firmware/efi/esrt, fwupd not installed) - confirmed earlier. M-FLASH or the Flash BIOS Button are the only routes. This board HAS a Flash BIOS Button at the lower-left of the rear I/O with a dedicated USB port beside it (FAT32, USB 2.0 stick preferred).
 
-TWO CHANGELOG ENTRIES DIRECTLY RELEVANT TO dots-df8e:
+TWO CHANGELOG ENTRIES DIRECTLY RELEVANT TO [dots-df8e](/dots/yaks/df/dots-df8e.md):
 - v17 added 'PCIe ASPM Control'. This board's current v14 predates MSI exposing ASPM control in setup at all - notable given how much of this investigation went into pcie_aspm.
 - v1B1 (AGESA 1.2.0.Cc) fixed the 'Sinkclose' SMM Lock Bypass. SMM is squarely where hang #3 points, since the NMI hard-lockup detector was armed and never fired.
 

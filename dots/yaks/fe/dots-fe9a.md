@@ -28,7 +28,7 @@ Needs sudo: create /etc/systemd/journald.conf.d/10-local.conf with SystemMaxUse=
 
 *claude*
 
-Done. /etc/systemd/journald.conf.d/10-local.conf installed with SystemMaxUse=4G; cat-config confirms it overrides the vendor 50M (50M at line 55, 4G at line 59, last wins). Disk usage 1.8G, and retention went from 1 boot to 9 (Sep 22 -> Sep 27). This directly enabled dots-df8e's two-hang discovery.
+Done. /etc/systemd/journald.conf.d/10-local.conf installed with SystemMaxUse=4G; cat-config confirms it overrides the vendor 50M (50M at line 55, 4G at line 59, last wins). Disk usage 1.8G, and retention went from 1 boot to 9 (Sep 22 -> Sep 27). This directly enabled [dots-df8e](/dots/yaks/df/dots-df8e.md)'s two-hang discovery.
 
 #### 2026-09-27T20:27:08Z
 
