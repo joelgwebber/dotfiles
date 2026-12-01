@@ -5,7 +5,6 @@ status: shorn
 type: task
 priority: 1
 created: '2026-09-24T02:59:30Z'
-updated: '2026-10-01T02:27:48Z'
 tags:
 - linux
 ---

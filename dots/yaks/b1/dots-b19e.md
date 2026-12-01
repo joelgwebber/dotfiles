@@ -5,7 +5,6 @@ status: shorn
 type: task
 priority: 1
 created: '2026-09-13T18:03:58Z'
-updated: '2026-09-13T18:24:09Z'
 ---
 
 Replace the hand-maintained symlink farm (README 'Symlinks' section) with chezmoi management.

@@ -5,7 +5,6 @@ status: shorn
 type: task
 priority: 3
 created: '2026-09-13T18:20:24Z'
-updated: '2026-09-13T20:25:12Z'
 ---
 
 home/dot_zshrc.tmpl line 1 carries: eval "time $(/opt/homebrew/bin/brew shellenv)"

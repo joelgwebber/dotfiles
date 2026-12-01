@@ -5,7 +5,6 @@ status: hairy
 type: bug
 priority: 2
 created: '2026-09-24T03:04:38Z'
-updated: '2026-09-24T03:04:38Z'
 tags:
 - git
 ---

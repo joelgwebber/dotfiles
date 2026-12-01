@@ -5,7 +5,6 @@ status: shorn
 type: task
 priority: 2
 created: '2026-06-03T16:00:10Z'
-updated: '2026-06-03T19:01:11Z'
 tags:
 - zed
 - config

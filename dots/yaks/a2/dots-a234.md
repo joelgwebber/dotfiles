@@ -5,7 +5,6 @@ status: hairy
 type: task
 priority: 2
 created: '2026-10-17T03:18:59Z'
-updated: '2026-10-17T03:18:59Z'
 tags:
 - litellm-proxy
 ---

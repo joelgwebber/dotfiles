@@ -5,7 +5,6 @@ status: hairy
 type: bug
 priority: 3
 created: '2026-09-24T03:01:49Z'
-updated: '2026-10-01T02:36:28Z'
 tags:
 - linux
 - greeter

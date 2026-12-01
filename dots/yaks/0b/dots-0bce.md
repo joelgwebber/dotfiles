@@ -5,7 +5,6 @@ status: shorn
 type: bug
 priority: 2
 created: '2026-10-02T04:08:37Z'
-updated: '2026-10-02T05:05:19Z'
 tags:
 - linux
 verify: nvim --headless -c "if has_key(get(g:, \"clipboard\", {}), \"name\") | cquit | endif" -c q

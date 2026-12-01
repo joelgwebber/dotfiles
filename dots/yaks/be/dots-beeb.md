@@ -5,7 +5,6 @@ status: shorn
 type: task
 priority: 3
 created: '2026-10-15T02:11:21Z'
-updated: '2026-10-15T02:11:40Z'
 tags:
 - config
 verify: chezmoi verify ~/.config/ghostty && ghostty +validate-config

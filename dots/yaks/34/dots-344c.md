@@ -5,7 +5,6 @@ status: shorn
 type: task
 priority: 3
 created: '2026-10-15T02:21:15Z'
-updated: '2026-10-15T02:39:26Z'
 tags:
 - config
 verify: ghostty +validate-config && ghostty +list-keybinds | grep -q "ctrl+shift+\[=previous_tab" && ! ghostty +list-keybinds | grep -qE "^keybind = ctrl\+page_"

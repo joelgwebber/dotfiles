@@ -5,7 +5,6 @@ status: hairy
 type: task
 priority: 3
 created: '2026-10-01T02:26:40Z'
-updated: '2026-10-01T02:27:10Z'
 tags:
 - linux
 verify: grep -q processor.max_cstate=1 /proc/cmdline

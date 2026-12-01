@@ -5,7 +5,6 @@ status: shorn
 type: task
 priority: 2
 created: '2026-09-13T22:46:14Z'
-updated: '2026-09-13T22:48:37Z'
 ---
 
 Survey of ~/.agents (172K, 18 files, 20 skill entries), 2026-09-13.

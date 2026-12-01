@@ -5,7 +5,6 @@ status: shorn
 type: bug
 priority: 1
 created: '2026-10-17T03:18:53Z'
-updated: '2026-10-17T03:19:04Z'
 tags:
 - litellm-proxy
 ---

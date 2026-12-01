@@ -5,7 +5,6 @@ status: shorn
 type: task
 priority: 2
 created: '2026-09-13T20:24:55Z'
-updated: '2026-09-13T20:25:12Z'
 ---
 
 User decisions after the chezmoi migration landed:

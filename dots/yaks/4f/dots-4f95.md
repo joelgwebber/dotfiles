@@ -5,7 +5,6 @@ status: dead
 type: task
 priority: 3
 created: '2026-09-13T18:33:56Z'
-updated: '2026-09-13T20:25:12Z'
 ---
 
 home/.chezmoiignore gates Library/Fonts to darwin, because ~/Library/Fonts is macOS-only. So on the Linux machine the 42 Monaspace OTFs are pulled into the repo (LFS) but installed nowhere. Linux wants ~/.local/share/fonts.

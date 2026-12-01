@@ -5,7 +5,6 @@ status: shorn
 type: task
 priority: 1
 created: '2026-09-27T22:30:31Z'
-updated: '2026-10-01T02:27:20Z'
 parent: dots-df8e
 tags:
 - linux

@@ -5,7 +5,6 @@ status: shorn
 type: bug
 priority: 3
 created: '2026-09-27T18:24:42Z'
-updated: '2026-10-02T04:31:05Z'
 tags:
 - greeter
 - linux
