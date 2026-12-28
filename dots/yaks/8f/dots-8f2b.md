@@ -1,7 +1,7 @@
 ---
 id: dots-8f2b
 title: Manage pi agent config (~/.pi/agent) with chezmoi
-status: shaving
+status: shorn
 type: task
 priority: 2
 created: '2026-12-27T20:57:53Z'
@@ -88,3 +88,15 @@ The published `@j15r/yaks@0.0.50` has no pi extension, so the plain `npm:@j15r/y
 - `install.sh` (read, not run) writes only `install/` and `bin/` under the agent dir, so install order does not matter
 
 The `symlink_yaks*` hazard noted earlier is gone: those sources were removed upstream while rebasing.
+
+#### 2026-12-28T00:57:49Z
+
+*pi:3e6bd6a8 · kind: move · from: shaving · to: shorn*
+
+moved: shaving -> shorn
+
+#### 2026-12-28T00:57:49Z
+
+*pi:3e6bd6a8 · kind: change*
+
+pi's config (settings, models, AGENTS.md) is now shared across machines through chezmoi
