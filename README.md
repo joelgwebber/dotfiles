@@ -13,6 +13,7 @@ home/            <- chezmoi source state (the only part that lands in ~)
   dot_gitconfig.tmpl -> ~/.gitconfig  (templated: OS, installed helpers)
   dot_config/      -> ~/.config/{fish,nvim,kitty,ghostty,zed,git}
   dot_claude/      -> ~/.claude/settings.json
+  dot_pi/agent/    -> ~/.pi/agent/{settings.json,models.json,AGENTS.md}  (see "pi")
   dot_local/bin/   -> ~/.local/bin  (on PATH via fish's 00-path)
 docs/            <- notes, not config
 fonts/           <- checked in, but installed by hand; chezmoi never places these
@@ -108,6 +109,51 @@ Claude Code doesn't look in `~/.agents`, so `~/.claude` points back at it:
 `~/.claude/skills` is a relative symlink to `../.agents/skills`, and
 `~/.claude/CLAUDE.md` pulls in `~/.agents/AGENTS.md` with an `@` import.
 
+## pi (`~/.pi/agent`)
+
+[pi](https://pi.dev) keeps its config, its own install (`install/`, `bin/`, `npm/`), its state
+(`sessions/`, `delta/`, `models-store.json`, `trust.json`) and its credentials (`auth.json`) all in
+`~/.pi/agent`, so only three files are managed and everything else is in `.chezmoiignore`.
+
+| target | source | how |
+|---|---|---|
+| `settings.json` | `dot_pi/agent/modify_settings.json` + `.chezmoitemplates/pi-settings.json` | **merged**, not copied |
+| `models.json` | `dot_pi/agent/models.json` | plain file, **work machines only** |
+| `AGENTS.md` | `dot_pi/agent/symlink_AGENTS.md` | relative symlink to `~/.agents/AGENTS.md` |
+
+Skills need nothing: pi reads `~/.agents/skills` itself.
+
+**`settings.json` is merged because pi owns it too.** pi rewrites it in place and keeps its own
+state in it (`lastChangelogVersion`, `extensionChangelogVersions`), so a copied file would churn in
+git and let one machine's changelog marker overwrite another's. `modify_settings.json` is a
+`chezmoi:modify-template` script that sets only the keys listed in `pi-settings.json` and passes
+everything else through. When those keys already match it returns the file byte-for-byte, so
+`chezmoi status` stays clean however pi formatted it. Consequences:
+
+- To change a shared setting, edit `home/.chezmoitemplates/pi-settings.json`. Changing it with `/settings`
+  works until the next `chezmoi apply`, which resets it. Settings *not* in that file are local to the machine.
+- `chezmoi re-add` can't pull a `modify_` target back into the source.
+- `packages` is replaced wholesale, so `pi install` on one machine isn't durable until it's added to
+  `pi-settings.json`. Missing packages are installed the next time pi starts (or `pi update --extensions`).
+- Order doesn't matter on a new machine. The merge copes with a missing `settings.json`, and pi's installer
+  (`curl -fsSL https://pi.dev/install.sh | sh`) only writes `install/` and `bin/` under `~/.pi/agent`, so the config
+  `chezmoi init --apply` placed first is left alone. (Read from `install.sh`, not exercised.)
+
+**Work vs. personal.** `models.json` is a `litellm` provider pointing at `127.0.0.1:4319`, i.e.
+`bin/litellm-proxy.py`, whose upstream is FullStory's internal LiteLLM; it needs `LITELLM_API_KEY` from
+`~/.s3kr1tz.sh`. On a personal machine `.chezmoiignore` skips `models.json` (not "renders it empty":
+chezmoi deletes a target whose template renders empty) and `pi-settings.json` leaves out
+`defaultProvider`/`defaultModel`, so pi's own choice, e.g. via `/model`, stays. The proxy itself is
+started by hand and isn't managed here.
+
+**yaks.** The yaks pi extension isn't in the published `@j15r/yaks` yet (0.0.50 is the CLI launcher
+only). `pi-settings.json` therefore uses a local checkout at `~/src/yaks` or `~/src/rs/yaks` when it has
+`npm/yaks/extensions/`, and falls back to `npm:@j15r/yaks`, which will provide the extension once a release
+includes it. After that the probe can be replaced by the plain npm entry.
+
+`~/.pi/agent/AGENTS.md` is a stand-in for global guidance: it's the cross-harness `~/.agents/AGENTS.md`
+(pi doesn't follow `@` imports, so it's linked rather than imported like Claude's).
+
 ## New machine
 
 ```sh
@@ -131,7 +177,9 @@ Then:
 3. `gh auth login`. Git uses gh for GitHub on every machine, so there's no token in
    `~/.git-credentials` to manage.
 4. `yaks skills install --user` (see Agent skills).
-5. Recreate `~/.s3kr1tz.sh` by hand (see below). It is deliberately not in this repo.
+5. Install pi: `curl -fsSL https://pi.dev/install.sh | sh`. The first apply already placed its config
+   (see "pi"); pi installs its own packages the first time it starts.
+6. Recreate `~/.s3kr1tz.sh` by hand (see below). It is deliberately not in this repo.
 
 ## Git identity and credentials
 

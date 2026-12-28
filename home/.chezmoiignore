@@ -18,3 +18,26 @@
 # ones, they are owned by their installer, not by this repo.
 .agents/skills/yaks
 .agents/skills/yaks-*
+
+# ~/.pi/agent holds pi's config AND pi's own install, state and credentials.
+# Only settings.json (merged, see dot_pi/agent/modify_settings.json), models.json
+# and AGENTS.md are managed; everything below is listed so a stray
+# `chezmoi add -r ~/.pi` can't sweep it into a public repo.
+.pi/agent/auth.json
+.pi/agent/trust.json
+.pi/agent/models-store.json
+.pi/agent/install
+.pi/agent/npm
+.pi/agent/bin
+.pi/agent/sessions
+.pi/agent/delta
+.pi/agent/missions
+.pi/agent/pi-subagents
+.pi/delta
+
+# models.json points at the local litellm proxy (bin/litellm-proxy.py), whose
+# upstream is FullStory's internal LiteLLM. Work machines only. Ignored rather
+# than rendered empty, because an empty render makes chezmoi delete the target.
+{{ if not .work -}}
+.pi/agent/models.json
+{{ end -}}

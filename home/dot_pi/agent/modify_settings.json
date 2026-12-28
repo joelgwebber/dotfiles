@@ -1,0 +1,26 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /*
+  ~/.pi/agent/settings.json mixes our config with state pi writes itself
+  (lastChangelogVersion, extensionChangelogVersions, ...), and pi rewrites the
+  file in place. So we don't own the file; we own only the keys in
+  .chezmoitemplates/pi-settings.json. Everything else passes through untouched.
+
+  - Missing/empty target: seeded from the managed keys.
+  - Managed keys already match: the original bytes are returned, so
+    `chezmoi status` stays clean however pi has formatted the file.
+  - Managed keys drifted (e.g. changed via /settings): reset on apply.
+    Change them in pi-settings.json, not in the target.
+  - Arrays (packages) are replaced wholesale: `pi install` on one machine is
+    not durable until it is added to pi-settings.json.
+
+  `chezmoi re-add` cannot pull a modify_ target back into the source.
+*/ -}}
+{{- $current := dict -}}
+{{- if .chezmoi.stdin | trim -}}{{- $current = .chezmoi.stdin | fromJson -}}{{- end -}}
+{{- $managed := includeTemplate "pi-settings.json" . | fromJson -}}
+{{- $merged := mergeOverwrite (deepCopy $current) $managed -}}
+{{- if eq ($current | toJson) ($merged | toJson) -}}
+{{- .chezmoi.stdin -}}
+{{- else -}}
+{{- $merged | toPrettyJson -}}
+{{- end -}}

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://pi.dev/schemas/models.schema.json",
+  "providers": {
+    "litellm": {
+      "baseUrl": "http://127.0.0.1:4319/",
+      "api": "openai-completions",
+      "apiKey": "${LITELLM_API_KEY}",
+      "models": [
+        {
+          "id": "claude-opus-5-5",
+          "name": "Claude Opus 5.5 (litellm)",
+          "api": "anthropic-messages",
+          "reasoning": true,
+          "contextWindow": 1000000,
+          "maxTokens": 128000
+        },
+        {
+          "id": "claude-sonnet-5-5",
+          "name": "Claude Sonnet 5.5 (litellm)",
+          "api": "anthropic-messages",
+          "reasoning": true,
+          "contextWindow": 1000000,
+          "maxTokens": 128000
+        },
+        {
+          "id": "claude-haiku-5-5",
+          "name": "Claude Haiku 5.5 (litellm)",
+          "api": "anthropic-messages",
+          "reasoning": true,
+          "contextWindow": 1000000,
+          "maxTokens": 128000
+        },
+        {
+          "id": "gemini-4-argon",
+          "name": "Gemini 4 Argon (litellm)",
+          "api": "anthropic-messages",
+          "reasoning": true,
+          "contextWindow": 1048576,
+          "maxTokens": 1048576
+        }
+      ]
+    }
+  }
+}
+

@@ -1,0 +1,30 @@
+{{- /*
+  The yaks pi extension is not in the published @j15r/yaks yet (0.0.50 ships
+  only the CLI launcher), so prefer a local checkout that has it; otherwise fall
+  back to npm, which starts providing it once a release includes extensions/.
+  Paths resolve relative to ~/.pi/agent/settings.json.
+*/ -}}
+{{- $yaks := "npm:@j15r/yaks" -}}
+{{- range list "src/yaks" "src/rs/yaks" -}}
+{{-   if stat (joinPath $.chezmoi.homeDir . "npm/yaks/extensions") -}}
+{{-     $yaks = printf "../../%s/npm/yaks" . -}}
+{{-   end -}}
+{{- end -}}
+{
+  "packages": [
+    "npm:@zed-industries/delta-pi",
+    "npm:pi-vim",
+    "npm:pi-subagents",
+    {{ $yaks | quote }}
+  ],
+{{- if .work }}
+  "defaultProvider": "litellm",
+  "defaultModel": "claude-sonnet-5-5",
+{{- end }}
+  "tuiMode": "fullscreen",
+  "fullscreenExitOutput": "transcript",
+  "steeringMode": "one-at-a-time",
+  "followUpMode": "one-at-a-time",
+  "transport": "auto",
+  "hideThinkingBlock": true
+}
