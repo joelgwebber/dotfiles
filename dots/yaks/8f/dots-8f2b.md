@@ -99,4 +99,4 @@ moved: shaving -> shorn
 
 *pi:3e6bd6a8 · kind: change*
 
-pi's config (settings, models, [AGENTS.md](code:AGENTS.md)) is now shared across machines through chezmoi
+pi's config (settings, models, global guidance) is now shared across machines through chezmoi
