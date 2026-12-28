@@ -62,3 +62,29 @@ Skills are already covered: pi reads `~/.agents/skills`, which chezmoi manages.
 *pi:3e6bd6a8 · kind: move · from: hairy · to: shaving*
 
 moved: hairy -> shaving
+
+#### 2026-12-28T00:57:49Z
+
+*pi:3e6bd6a8*
+
+Implemented and pushed ([02ac04f](commit:02ac04f)).
+
+## Decisions (Joel)
+
+- the other machine is personal: `models.json` and `defaultProvider`/`defaultModel` are work-only, gated on `.work`
+- `AGENTS.md` is a symlink to `~/.agents/AGENTS.md` for now (tidy-up filed)
+- no version pinning
+
+## Changed from the plan
+
+The published `@j15r/yaks@0.0.50` has no pi extension, so the plain `npm:@j15r/yaks` entry would have dropped it here. `pi-settings.json` probes `~/src/yaks` and `~/src/rs/yaks` for `npm/yaks/extensions/` and falls back to npm.
+
+## Evidence
+
+- applied only the three pi targets on this machine; `chezmoi status` on them is clean, `pi list` still reads the settings
+- semantic diff of `settings.json` before and after: only the yaks entry moved to the end of `packages`; `lastChangelogVersion` and `extensionChangelogVersions` untouched
+- all four probe branches rendered correctly in a scratch destination (checkout with extensions at either path, none, one without extensions)
+- `work=false` in a scratch destination: no `models.json`, no litellm defaults, a hand-made `models.json` and a `/model` choice both survive apply
+- `install.sh` (read, not run) writes only `install/` and `bin/` under the agent dir, so install order does not matter
+
+The `symlink_yaks*` hazard noted earlier is gone: those sources were removed upstream while rebasing.
