@@ -1,7 +1,7 @@
 ---
 id: dots-8f2b
 title: Manage pi agent config (~/.pi/agent) with chezmoi
-status: hairy
+status: shaving
 type: task
 priority: 2
 created: '2026-12-27T20:57:53Z'
@@ -56,3 +56,9 @@ Skills are already covered: pi reads `~/.agents/skills`, which chezmoi manages.
 
 - The proxy is started by hand from `bin/`, outside `home/`. A launchd or systemd user unit would make it part of the config.
 - `bin/litellm-proxy.py` hardcodes an internal corporate hostname as the default upstream in a public repo.
+
+#### 2026-12-28T00:55:05Z
+
+*pi:3e6bd6a8 · kind: move · from: hairy · to: shaving*
+
+moved: hairy -> shaving
