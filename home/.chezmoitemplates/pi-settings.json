@@ -10,9 +10,19 @@
 {{-     $yaks = printf "../../%s/npm/yaks" . -}}
 {{-   end -}}
 {{- end -}}
+{{- /*
+  delta-pi 0.2.0 stops syncing a thread when a record contains DEL (U+007F);
+  zed-industries/delta-plugins#1 fixes it but isn't released yet. Prefer a
+  local checkout of that branch once `npm ci` has run in it; otherwise use npm.
+  Drop this probe once a release newer than 0.2.0 has the fix.
+*/ -}}
+{{- $delta := "npm:@zed-industries/delta-pi" -}}
+{{- if stat (joinPath .chezmoi.homeDir "src/delta-plugins/node_modules") -}}
+{{-   $delta = "../../src/delta-plugins/pi" -}}
+{{- end -}}
 {
   "packages": [
-    "npm:@zed-industries/delta-pi",
+    {{ $delta | quote }},
     "npm:pi-vim",
     "npm:pi-subagents",
     {{ $yaks | quote }}

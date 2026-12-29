@@ -151,6 +151,13 @@ only). `pi-settings.json` therefore uses a local checkout at `~/src/yaks` or `~/
 `npm/yaks/extensions/`, and falls back to `npm:@j15r/yaks`, which will provide the extension once a release
 includes it. After that the probe can be replaced by the plain npm entry.
 
+**delta-pi.** Released 0.2.0 stops syncing a thread when a record contains DEL (U+007F)
+([zed-industries/delta-plugins#1](https://github.com/zed-industries/delta-plugins/pull/1) fixes it).
+Until a release has the fix, `pi-settings.json` uses `~/src/delta-plugins/pi` when that checkout has
+`node_modules/`, and falls back to `npm:@zed-industries/delta-pi`. On a machine that should run the fix:
+clone `joelgwebber/delta-plugins`, check out `escape-del-in-recorded-json`, run `npm ci`, then
+`chezmoi apply`. Remove the probe once a newer release is published.
+
 `~/.pi/agent/AGENTS.md` is a stand-in for global guidance: it's the cross-harness `~/.agents/AGENTS.md`
 (pi doesn't follow `@` imports, so it's linked rather than imported like Claude's).
 
