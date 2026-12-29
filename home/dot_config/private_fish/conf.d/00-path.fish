@@ -13,11 +13,6 @@ if test -d ~/.nvm/versions/node
     test -n "$nvm_bin"; and fish_add_path --global --move --path $nvm_bin
 end
 
-# --global --move --path keeps PATH a real global rather than a universal
-# variable, so nothing is persisted into fish_variables and this config stays
-# reproducible from the repo alone.
-fish_add_path --global --move --path ~/.local/bin ~/go/bin ~/.cargo/bin ~/depot_tools
-
 set -gx BUN_INSTALL "$HOME/.bun"
 fish_add_path --global --move --path $BUN_INSTALL/bin
 
@@ -26,9 +21,13 @@ if test (uname) = Darwin
 else
     set -gx PNPM_HOME "$HOME/.local/share/pnpm"
 end
+
 # pnpm 11 links global bins into $PNPM_HOME/bin; pnpm 10 (the DGX box, via nvm)
 # puts them in $PNPM_HOME itself. fish_add_path skips whichever doesn't exist.
 fish_add_path --global --move --path $PNPM_HOME $PNPM_HOME/bin
 
-fish_add_path --global --move --path ~/.antigravity/antigravity/bin
+# --global --move --path keeps PATH a real global rather than a universal
+# variable, so nothing is persisted into fish_variables and this config stays
+# reproducible from the repo alone.
+fish_add_path --global --move --path ~/.local/bin ~/go/bin ~/.cargo/bin ~/depot_tools
 
