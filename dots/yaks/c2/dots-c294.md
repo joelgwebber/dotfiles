@@ -26,6 +26,7 @@ Pinned down current Rex keyboard state (Rex.app 1.0.2 / server 1.0.1, macOS).
 - Precedence (low to high): client defaults, init.lua, shortcuts set in the app (Settings > Shortcuts / "Change Shortcut..."). App-set wins over init.lua.
 
 Defaults relevant to this yak:
+
 - Tab move: client.tab.move.backward ctrl+shift+up, client.tab.move.forward ctrl+shift+down
 - Tab switch: client.tab.next ctrl+tab / shift+cmd+], client.tab.previous ctrl+shift+tab / shift+cmd+[, client.tab.goto cmd+1..9
 - Pane focus: pane.focus.left/right/up/down alt+cmd+arrows; pane.focus_next/previous cmd+] / cmd+[
