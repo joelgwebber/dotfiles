@@ -36,5 +36,14 @@ Defaults relevant to this yak:
 
 Mismatch to check: the description says ctrl+cmd+arrows for navigation; the docs say alt+cmd+arrows (pane focus) and ctrl+tab (tabs). Confirm in Settings > Shortcuts.
 
-Plan for the adjust step: add home/home/rex/init.lua managed by chezmoi at home/dot_config/rex/init.lua, bind hjkl aliases with rex.bind (adds aliases, defaults stay), `rex config check`, `rex config reload`, `rex keymap`.
-Constraints on key choice: cmd+h hides the app and cmd+j/cmd+l/cmd+k are fine on macOS but cmd+k is session.switch; ctrl+h/j/k/l and alt+h/j/k/l would collide with vim/nvim and readline inside panes (ctrl+shift+hjkl is the safer terminal-side choice). Consider a key mode (client.mode.enter + hjkl) to avoid the collisions entirely.
+Plan for the adjust step:
+
+- Create `home/dot_config/rex/init.lua` (chezmoi-managed; there is no Rex config in the repo yet).
+- Add hjkl bindings with `rex.bind`. Binding adds aliases; the arrow-key defaults stay.
+- Verify with `rex config check`, `rex config reload`, `rex keymap`.
+
+Constraints on key choice:
+
+- `cmd+h` is macOS Hide, and `cmd+k` is already `session.switch`.
+- `ctrl+h/j/k/l` and `alt+h/j/k/l` collide with vim/nvim and readline inside panes.
+- A key mode (`client.mode.enter` plus bare hjkl) avoids the collisions entirely.
