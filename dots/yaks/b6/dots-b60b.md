@@ -13,7 +13,7 @@ Not sure why -- looks like it might be hitting the network for something when it
 
 *delta:Diagnose slow shell startup in dotfiles*
 
-Diagnosis: not the network. The cost is local process spawning from pyenv in home/dot_config/private_fish/conf.d/20-tools.fish.
+Diagnosis: not the network. The cost is local process spawning from pyenv in [home/dot_config/private_fish/conf.d/20-tools.fish](code:home/dot_config/private_fish/conf.d/20-tools.fish).
 
 Measured (fish, this Mac, local APFS):
 - Shell startup ~0.5-0.7s. `pyenv rehash` (from `pyenv init - fish`) ~0.22-0.3s every new shell.
