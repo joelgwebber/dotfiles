@@ -13,3 +13,28 @@ tags:
 By default, we get things like <ctrl-shift-up/dn> to move tabs, <cmd-ctrl-l/r/u/d> for navigation among tabs, and so forth.
 
 I'd like to adjust these to be more vim-y, or at least add aliases, so that I can use HJKL for these, and stay on the home keys.
+
+#### 2026-12-30T16:07:20Z
+
+*pi:7b91765f*
+
+Pinned down current Rex keyboard state (Rex.app 1.0.2 / server 1.0.1, macOS).
+
+- No config exists: ~/.config/rex/init.lua is absent (`rex config check` -> exists: no, 0 bindings); nothing in this repo manages Rex. `rex keymap` is empty.
+- No app-level overrides: `defaults read com.superlogical.rex` has no recorded shortcuts (only Shortcuts.tabMoveArrowsPrompt / newSessionSwapPrompt = asked).
+- So every key is a client default. Source: https://www.superlogical.com/rex/docs/reference/mac-actions.md ("Default shortcut"). The live client does not report its defaults to the server, so these are from the docs, unverified against the running app.
+- Precedence (low to high): client defaults, init.lua, shortcuts set in the app (Settings > Shortcuts / "Change Shortcut..."). App-set wins over init.lua.
+
+Defaults relevant to this yak:
+- Tab move: client.tab.move.backward ctrl+shift+up, client.tab.move.forward ctrl+shift+down
+- Tab switch: client.tab.next ctrl+tab / shift+cmd+], client.tab.previous ctrl+shift+tab / shift+cmd+[, client.tab.goto cmd+1..9
+- Pane focus: pane.focus.left/right/up/down alt+cmd+arrows; pane.focus_next/previous cmd+] / cmd+[
+- Pane move: pane.move.* alt+shift+cmd+arrows
+- Pane split: cmd+d (right), shift+cmd+d (down), shift+cmd+arrows, cmd+enter (auto); pane.zoom shift+cmd+enter
+- Session: session.next/previous have NO default key; session.switch cmd+k; session.new cmd+n
+- Copy mode (pane.copy_mode.*) is already vim-style (h/j/k/l, w/b/e, v, y, / ...)
+
+Mismatch to check: the description says ctrl+cmd+arrows for navigation; the docs say alt+cmd+arrows (pane focus) and ctrl+tab (tabs). Confirm in Settings > Shortcuts.
+
+Plan for the adjust step: add home/home/rex/init.lua managed by chezmoi at home/dot_config/rex/init.lua, bind hjkl aliases with rex.bind (adds aliases, defaults stay), `rex config check`, `rex config reload`, `rex keymap`.
+Constraints on key choice: cmd+h hides the app and cmd+j/cmd+l/cmd+k are fine on macOS but cmd+k is session.switch; ctrl+h/j/k/l and alt+h/j/k/l would collide with vim/nvim and readline inside panes (ctrl+shift+hjkl is the safer terminal-side choice). Consider a key mode (client.mode.enter + hjkl) to avoid the collisions entirely.
