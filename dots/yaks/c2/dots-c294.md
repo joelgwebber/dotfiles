@@ -20,7 +20,7 @@ I'd like to adjust these to be more vim-y, or at least add aliases, so that I ca
 
 Pinned down current Rex keyboard state (Rex.app 1.0.2 / server 1.0.1, macOS).
 
-- No config exists: ~/.config/rex/init.lua is absent (`rex config check` -> exists: no, 0 bindings); nothing in this repo manages Rex. `rex keymap` is empty.
+- No config exists: `~/.config/rex/init.lua` is absent (`rex config check` -> exists: no, 0 bindings); nothing in this repo manages Rex. `rex keymap` is empty.
 - No app-level overrides: `defaults read com.superlogical.rex` has no recorded shortcuts (only Shortcuts.tabMoveArrowsPrompt / newSessionSwapPrompt = asked).
 - So every key is a client default. Source: https://www.superlogical.com/rex/docs/reference/mac-actions.md ("Default shortcut"). The live client does not report its defaults to the server, so these are from the docs, unverified against the running app.
 - Precedence (low to high): client defaults, init.lua, shortcuts set in the app (Settings > Shortcuts / "Change Shortcut..."). App-set wins over init.lua.
