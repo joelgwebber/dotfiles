@@ -1,7 +1,7 @@
 ---
 id: dots-c294
 title: Setup Rex pane keys to be more vim-y
-status: hairy
+status: shaving
 type: task
 priority: 3
 created: '2026-12-30T16:05:26Z'
@@ -48,3 +48,9 @@ Constraints on key choice:
 - `cmd+h` is macOS Hide, and `cmd+k` is already `session.switch`.
 - `ctrl+h/j/k/l` and `alt+h/j/k/l` collide with vim/nvim and readline inside panes.
 - A key mode (`client.mode.enter` plus bare hjkl) avoids the collisions entirely.
+
+#### 2026-12-31T17:01:17Z
+
+*pi:7b91765f · kind: move · from: hairy · to: shaving*
+
+moved: hairy -> shaving
