@@ -54,3 +54,18 @@ Constraints on key choice:
 *pi:7b91765f · kind: move · from: hairy · to: shaving*
 
 moved: hairy -> shaving
+
+#### 2026-12-31T17:01:54Z
+
+*pi:7b91765f*
+
+First pass landed: `home/dot_config/rex/init.lua` (chezmoi-applied to `~/.config/rex/init.lua`, reloaded). Aliases only; arrow-key defaults untouched.
+
+- `ctrl+cmd+h/j/k/l`: `pane.focus.left/down/up/right`
+- `ctrl+shift+cmd+h/j/k/l`: `pane.move.*`
+- `ctrl+shift+j/k`: `client.tab.move.forward/backward` (aliases of `ctrl+shift+down/up`)
+- `shift+cmd+j/k`: `client.tab.next/previous`
+
+Verified: `rex config check` clean (12 bindings), `rex keymap` lists all 12, no diagnostics. NOT verified: that the keys actually fire in the app (needs a real key press), and that nothing in Settings > Shortcuts shadows them.
+
+Left open: split/zoom/session keys, and whether to move to a key mode instead of chords. Note chezmoi gotcha: `chezmoi apply ~/.config/rex/init.lua` fails until `~/.config/rex` exists (mkdir -p first on a fresh machine).
