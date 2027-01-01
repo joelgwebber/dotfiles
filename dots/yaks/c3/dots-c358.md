@@ -1,7 +1,7 @@
 ---
 id: dots-c358
 title: Forced tailscale re-login every day for j15r connection
-status: hairy
+status: shaving
 type: bug
 priority: 3
 created: '2027-01-01T16:32:16Z'
@@ -39,3 +39,9 @@ Side notes, unrelated to the cause:
 - `~/.ssh/known_hosts` line 4 is malformed (`j15r ssh-ed25519 SHA256:...` is a fingerprint, not a key), so ssh prints a parse error on every connect. Safe to delete.
 - The Homebrew `tailscale` CLI is 1.104.7 but the running daemon in Tailscale.app is 1.98.2 (mismatch warning on every command).
 - The `j15r` node key expires 2027-03-13, so it will need a real re-auth then, unless you disable expiry for it.
+
+#### 2027-01-01T20:09:27Z
+
+*Joel Webber · kind: move · from: hairy · to: shaving*
+
+moved: hairy -> shaving
