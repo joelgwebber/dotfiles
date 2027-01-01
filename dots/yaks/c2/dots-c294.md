@@ -1,7 +1,7 @@
 ---
 id: dots-c294
 title: Setup Rex pane keys to be more vim-y
-status: shaving
+status: shorn
 type: task
 priority: 3
 created: '2026-12-30T16:05:26Z'
@@ -69,3 +69,15 @@ First pass landed: `home/dot_config/rex/init.lua` (chezmoi-applied to `~/.config
 Verified: `rex config check` clean (12 bindings), `rex keymap` lists all 12, no diagnostics. NOT verified: that the keys actually fire in the app (needs a real key press), and that nothing in Settings > Shortcuts shadows them.
 
 Left open: split/zoom/session keys, and whether to move to a key mode instead of chords. Note chezmoi gotcha: `chezmoi apply ~/.config/rex/init.lua` fails until `~/.config/rex` exists (mkdir -p first on a fresh machine).
+
+#### 2027-01-01T16:32:45Z
+
+*pi:7b91765f · kind: move · from: shaving · to: shorn*
+
+moved: shaving -> shorn
+
+#### 2027-01-01T16:32:45Z
+
+*pi:7b91765f · kind: change · section: none*
+
+No user-facing change.
