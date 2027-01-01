@@ -11,10 +11,13 @@
 --
 -- Rex's defaults, for reference (mac-actions reference in the Rex docs):
 --   pane focus  alt+cmd+arrows          pane move  alt+shift+cmd+arrows
+--   pane split  shift+cmd+arrows (cmd+d right, shift+cmd+d down, cmd+enter auto)
 --   tab move    ctrl+shift+up/down      tab next/prev  ctrl+tab, ctrl+shift+tab
 --
 -- Why these chords: plain ctrl+hjkl and alt+hjkl belong to vim and readline
 -- inside panes; cmd+h is macOS Hide. ctrl+cmd+hjkl has no macOS or Rex default.
+-- The pane family stacks modifiers on ctrl+cmd: +shift moves, +alt splits.
+-- (shift+cmd+hjkl, Rex's split modifier, is taken: shift+cmd+j/k switch tabs.)
 
 local dir = { h = "left", j = "down", k = "up", l = "right" }
 
@@ -23,6 +26,8 @@ for key, d in pairs(dir) do
   rex.bind("ctrl+cmd+" .. key, "pane.focus." .. d)
   -- Pane move: ctrl+shift+cmd+h/j/k/l
   rex.bind("ctrl+shift+cmd+" .. key, "pane.move." .. d)
+  -- Pane split: ctrl+alt+cmd+h/j/k/l (cmd+d and shift+cmd+d still do right/down)
+  rex.bind("ctrl+alt+cmd+" .. key, "pane.split." .. d)
 end
 
 -- Tabs are a vertical list, so j/k is the axis.
