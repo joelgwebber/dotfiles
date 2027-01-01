@@ -1,7 +1,7 @@
 ---
 id: dots-c358
 title: Forced tailscale re-login every day for j15r connection
-status: shaving
+status: shorn
 type: bug
 priority: 3
 created: '2027-01-01T16:32:16Z'
@@ -45,3 +45,15 @@ Side notes, unrelated to the cause:
 *Joel Webber · kind: move · from: hairy · to: shaving*
 
 moved: hairy -> shaving
+
+#### 2027-01-01T21:05:58Z
+
+*Joel Webber · kind: move · from: shaving · to: shorn*
+
+moved: shaving -> shorn
+
+#### 2027-01-01T21:05:58Z
+
+*Joel Webber · kind: change*
+
+Added tailscale config change.
